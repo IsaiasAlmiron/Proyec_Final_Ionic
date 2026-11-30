@@ -1,15 +1,89 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
+    <ion-title>Conversor</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando tasas...</p>
+  </div>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <div class="estado" *ngIf="!cargando && error">
+    <ion-icon name="cloud-offline-outline" size="large" color="medium"></ion-icon>
+    <h2>No pudimos cargar las tasas</h2>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+  </div>
+
+  <ng-container *ngIf="!cargando && !error">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Convertir</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-input
+          label="Monto"
+          label-placement="stacked"
+          type="number"
+          inputmode="decimal"
+          [value]="monto"
+          (ionInput)="alCambiarMonto($event)">
+        </ion-input>
+
+        <div class="fila">
+          <ion-select
+            label="De"
+            label-placement="stacked"
+            interface="popover"
+            [value]="origen"
+            (ionChange)="alCambiarOrigen($event)">
+            <ion-select-option *ngFor="let codigo of codigos" [value]="codigo">
+              {{ codigo }}
+            </ion-select-option>
+          </ion-select>
+
+          <ion-button fill="clear" class="invertir" (click)="invertir()" aria-label="Invertir monedas">
+            <ion-icon slot="icon-only" name="swap-horizontal-outline"></ion-icon>
+          </ion-button>
+
+          <ion-select
+            label="A"
+            label-placement="stacked"
+            interface="popover"
+            [value]="destino"
+            (ionChange)="alCambiarDestino($event)">
+            <ion-select-option *ngFor="let codigo of codigos" [value]="codigo">
+              {{ codigo }}
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="atajos">
+          <ion-chip
+            *ngFor="let codigo of codigosRapidos"
+            [outline]="destino !== codigo"
+            [color]="destino === codigo ? 'primary' : 'dark'"
+            (click)="elegirDestino(codigo)">
+            <ion-label>{{ codigo }}</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="resultado">
+      <ion-card-content>
+        <p class="etiqueta-resultado">Resultado</p>
+        <p class="valor-resultado">{{ formatear(resultado) }} {{ destino }}</p>
+        <p class="detalle-resultado">1 {{ origen }} = {{ formatear(tasaUnitaria) }} {{ destino }}</p>
+
+        <ion-button expand="block" (click)="copiar()">
+          <ion-icon slot="start" name="copy-outline"></ion-icon>
+          Copiar resultado
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
 </ion-content>

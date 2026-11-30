@@ -1,0 +1,66 @@
+.fila {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.fila ion-select {
+  flex: 1;
+}
+
+.invertir {
+  margin-bottom: 2px;
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.resultado {
+  background: #eef5ff;
+}
+
+.etiqueta-resultado {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+
+.valor-resultado {
+  margin: 4px 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #1f5fbf;
+}
+
+.detalle-resultado {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--ion-color-medium);
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 28px;
+  color: var(--ion-color-medium);
+}
+
+.estado h2 {
+  color: var(--ion-text-color);
+  font-size: 17px;
+  margin: 14px 0 6px;
+}
+
+.estado p {
+  margin: 0 0 16px;
+  font-size: 13px;
+}
