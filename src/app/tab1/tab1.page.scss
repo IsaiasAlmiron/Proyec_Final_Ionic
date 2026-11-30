@@ -1,0 +1,45 @@
+.filtros {
+  padding: 8px 12px 0;
+}
+
+.actualizado {
+  margin: 12px 20px 8px;
+  font-size: 12px;
+  color: var(--ion-color-medium);
+}
+
+.avatar-codigo {
+  display: grid;
+  place-items: center;
+  background: #e8f1ff;
+  color: #1f5fbf;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tasa {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ion-text-color);
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 28px;
+  color: var(--ion-color-medium);
+}
+
+.estado h2 {
+  color: var(--ion-text-color);
+  font-size: 17px;
+  margin: 14px 0 6px;
+}
+
+.estado p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}

@@ -1,15 +1,103 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Tab 1 </ion-title>
+    <ion-title>Cotizaciones</ion-title>
+
+    <ion-buttons slot="end">
+      <!-- El boton vuelve a pedir las tasas -->
+      <ion-button (click)="cargar()" [disabled]="cargando" aria-label="Actualizar">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Tirar hacia abajo recarga las tasas -->
+  <ion-refresher slot="fixed" (ionRefresh)="recargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="filtros">
+    <ion-searchbar
+      placeholder="Buscar moneda o país"
+      (ionInput)="alBuscar($event)">
+    </ion-searchbar>
+
+    <ion-segment [(ngModel)]="modo" (ionChange)="alCambiarModo()">
+      <ion-segment-button value="todas">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="favoritas">
+        <ion-label>Favoritas</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Estado 1: cargando. Los bloques grises son de carga -->
+  <ion-list *ngIf="cargando">
+    <ion-item *ngFor="let numero of [1, 2, 3, 4, 5, 6]">
+      <ion-avatar slot="start">
+        <ion-skeleton-text animated style="width: 100%; height: 100%"></ion-skeleton-text>
+      </ion-avatar>
+
+      <ion-label>
+        <ion-skeleton-text animated style="width: 55%"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 35%"></ion-skeleton-text>
+      </ion-label>
+
+      <ion-skeleton-text animated slot="end" style="width: 64px"></ion-skeleton-text>
+    </ion-item>
+  </ion-list>
+
+  <!-- Estado 2: error. Solo aparece si no hay datos para mostrar -->
+  <div class="estado" *ngIf="!cargando && error">
+    <ion-icon name="cloud-offline-outline" size="large" color="medium"></ion-icon>
+    <h2>No pudimos cargar las cotizaciones</h2>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+  </div>
+
+  <!-- Estado 3: datos -->
+  <ng-container *ngIf="!cargando && !error">
+    <p class="actualizado">
+      1 USD = Gs. {{ formatearGuaranies(equivalenciaGuaraniDelDolar) }}
+      <span *ngIf="actualizadoEn">· {{ actualizadoEn | date: 'dd/MM/yyyy HH:mm' }}</span>
+    </p>
+
+    <ion-list>
+      <ion-item *ngFor="let moneda of filtradas">
+        <ion-avatar slot="start" class="avatar-codigo">
+          {{ moneda.codigo.slice(0, 2) }}
+        </ion-avatar>
+
+        <ion-label>
+          <h2>{{ moneda.nombre }}</h2>
+          <p>
+            {{ moneda.codigo }}
+            <ion-badge color="light" *ngIf="moneda.codigo === 'USD'">base</ion-badge>
+          </p>
+        </ion-label>
+
+        <ion-note slot="end" class="tasa">
+          Gs. {{ formatearGuaranies(moneda.equivalenciaGuarani) }}
+        </ion-note>
+
+        <ion-button
+          slot="end"
+          fill="clear"
+          (click)="alternarFavorita(moneda.codigo)"
+          [attr.aria-label]="favoritos.tiene(moneda.codigo) ? 'Quitar de favoritas' : 'Agregar a favoritas'">
+          <ion-icon
+            slot="icon-only"
+            [name]="favoritos.tiene(moneda.codigo) ? 'star' : 'star-outline'">
+          </ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <div class="estado" *ngIf="filtradas.length === 0">
+      <p *ngIf="modo === 'favoritas'">Todavía no marcaste ninguna moneda como favorita.</p>
+      <p *ngIf="modo !== 'favoritas'">No hay monedas que coincidan con "{{ busqueda }}".</p>
+    </div>
+  </ng-container>
 </ion-content>
