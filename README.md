@@ -60,13 +60,19 @@ src/app/
 
 ## Capturas
 
-Agregar las capturas en `docs/capturas/` y enlazarlas acá:
+| Cotizaciones | Conversor | Favoritos |
+|---|---|---|
+| ![Cotizaciones](docs/capturas/01-cotizaciones.png) | ![Conversor](docs/capturas/02-conversor.png) | ![Favoritos](docs/capturas/03-favoritos.png) |
 
-- `01-cotizaciones.png`
-- `02-conversor.png`
-- `03-favoritos.png`
-- `04-carga.png`
-- `05-error.png`
+| Estado de carga | Estado de error |
+|---|---|
+| ![Carga](docs/capturas/04-carga.png) | ![Error](docs/capturas/05-error.png) |
+
+## Evidencias
+
+Documento con las capturas y la explicación del proyecto:
+
+[Evidencias del proyecto](docs/Evidencias-Cotizador-de-monedas.pdf)
 
 ## Uso de IA
 
