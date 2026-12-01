@@ -1,15 +1,59 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
+    <ion-title>Favoritos</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Mientras carga, se muestra el spinner -->
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando favoritas...</p>
+  </div>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <!-- Si falla la API, se muestra el error -->
+  <div class="estado" *ngIf="!cargando && error">
+    <ion-icon name="cloud-offline-outline" size="large" color="medium"></ion-icon>
+    <h2>No pudimos cargar las tasas</h2>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+  </div>
+
+  <ng-container *ngIf="!cargando && !error">
+    <!-- Lista de monedas favoritas -->
+    <ion-list *ngIf="favoritas.length > 0">
+      <!-- Deslizar a la izquierda muestra el boton de eliminar -->
+      <ion-item-sliding *ngFor="let moneda of favoritas">
+        <ion-item>
+          <ion-avatar slot="start" class="avatar-codigo">
+            {{ moneda.codigo.slice(0, 2) }}
+          </ion-avatar>
+
+          <ion-label>
+            <h2>{{ moneda.nombre }}</h2>
+            <p>{{ moneda.codigo }}</p>
+          </ion-label>
+
+          <ion-note slot="end" class="tasa">
+            Gs. {{ formatearGuaranies(moneda.equivalenciaGuarani) }}
+          </ion-note>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="quitar(moneda.codigo)">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Eliminar
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <!-- Si no hay favoritas, se muestra este mensaje -->
+    <div class="estado" *ngIf="favoritas.length === 0">
+      <ion-icon name="star-outline" size="large" color="medium"></ion-icon>
+      <h2>Todavía no tenés favoritas</h2>
+      <p>Marcá una moneda con la estrella en la pestaña Cotizaciones.</p>
+      <ion-button routerLink="/tabs/tab1">Ver cotizaciones</ion-button>
+    </div>
+  </ng-container>
 </ion-content>
