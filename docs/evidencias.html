@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evidencias - Cotizador de monedas</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    color: #1f2430;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 30pt;
+    letter-spacing: -0.5pt;
+  }
+
+  h2 {
+    font-size: 15pt;
+    color: #1f5fbf;
+    border-bottom: 2px solid #3880ff;
+    padding-bottom: 3mm;
+    margin-bottom: 4mm;
+  }
+
+  h3 {
+    font-size: 11pt;
+    margin-top: 3.5mm;
+    margin-bottom: 1.5mm;
+  }
+
+  p {
+    margin: 0 0 2mm;
+  }
+
+  ul {
+    margin: 0 0 4mm;
+    padding-left: 6mm;
+  }
+
+  li {
+    margin-bottom: 1mm;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .cover {
+    min-height: 250mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+  }
+
+  .kicker {
+    color: #3880ff;
+    font-size: 9pt;
+    font-weight: bold;
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 4mm;
+  }
+
+  .cover h1 {
+    max-width: 150mm;
+    margin-bottom: 5mm;
+  }
+
+  .cover .subtitle {
+    font-size: 14pt;
+    color: #5d6470;
+    margin-bottom: 18mm;
+  }
+
+  .cover .data {
+    border-left: 4px solid #3880ff;
+    padding-left: 6mm;
+    font-size: 11pt;
+  }
+
+  .cover .data p {
+    margin-bottom: 2mm;
+  }
+
+  .muted {
+    color: #5d6470;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7mm;
+    margin-top: 4mm;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5mm;
+    margin-top: 4mm;
+  }
+
+  .shot {
+    break-inside: avoid;
+    text-align: center;
+  }
+
+  .shot img {
+    width: 100%;
+    border: 1px solid #d9dee7;
+    border-radius: 5mm;
+    display: block;
+  }
+
+  .shot .caption {
+    font-size: 9pt;
+    color: #5d6470;
+    margin-top: 2mm;
+  }
+
+  .callout {
+    background: #eef5ff;
+    border: 1px solid #d6e6ff;
+    border-radius: 3mm;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+  }
+
+  .callout strong {
+    color: #1f5fbf;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2mm 0 4mm;
+    font-size: 8.5pt;
+  }
+
+  th {
+    background: #eef5ff;
+    color: #1f5fbf;
+    text-align: left;
+    padding: 1.8mm 2.5mm;
+    border: 1px solid #d6e6ff;
+  }
+
+  td {
+    padding: 1.8mm 2.5mm;
+    border: 1px solid #e1e6ef;
+    vertical-align: top;
+  }
+
+  .tree {
+    background: #f7f8fb;
+    border: 1px solid #e1e6ef;
+    border-radius: 3mm;
+    padding: 3mm 4mm;
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    white-space: pre;
+    line-height: 1.35;
+    margin: 2mm 0 4mm;
+  }
+
+  .footer {
+    margin-top: 8mm;
+    font-size: 8.5pt;
+    color: #8d939e;
+    border-top: 1px solid #e1e6ef;
+    padding-top: 3mm;
+  }
+
+  .small {
+    font-size: 9pt;
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Documento de evidencias</div>
+  <h1>Cotizador de monedas</h1>
+  <div class="subtitle">Aplicación móvil desarrollada con Ionic y Angular</div>
+
+  <div class="data">
+    <p><strong>Alumno:</strong> Isaias Almiron</p>
+    <p><strong>Carrera:</strong> Ingeniería Informática, 4to año, 8vo semestre, turno noche</p>
+    <p><strong>Materia:</strong> Programación VI</p>
+    <p><strong>Tema:</strong> Cotizador de monedas</p>
+    <p><strong>Stack:</strong> Ionic 9, Angular 22, TypeScript y Capacitor</p>
+    <p><strong>Fecha:</strong> 1 de diciembre de 2026</p>
+  </div>
+</section>
+
+<section>
+  <h2>1. Descripción de la aplicación</h2>
+
+  <p>
+    La aplicación permite consultar las cotizaciones de las monedas, convertir
+    un monto entre dos monedas y guardar las monedas que usa cada persona.
+    Los datos se obtienen de la API pública open.er-api.com.
+  </p>
+
+  <h3>Funcionalidades</h3>
+  <ul>
+    <li>Tres pestañas: Cotizaciones, Conversor y Favoritos.</li>
+    <li>Listado de monedas con buscador y filtro de favoritas.</li>
+    <li>Conversor con monto, moneda de origen, moneda de destino y botón para invertir.</li>
+    <li>Favoritos guardados en el dispositivo con localStorage.</li>
+    <li>Indicador de carga y mensaje de error con botón de reintento.</li>
+    <li>Botón para actualizar y gesto de recargar en la lista.</li>
+  </ul>
+
+  <h3>Tecnologías</h3>
+  <table>
+    <tr><th>Parte</th><th>Uso</th></tr>
+    <tr><td>Ionic 9</td><td>Componentes visuales y navegación por pestañas.</td></tr>
+    <tr><td>Angular 22</td><td>Componentes, rutas, servicios y formularios.</td></tr>
+    <tr><td>TypeScript</td><td>Tipado de los datos y de las respuestas de la API.</td></tr>
+    <tr><td>Capacitor 8</td><td>Generación del proyecto Android.</td></tr>
+    <tr><td>open.er-api.com</td><td>Cotizaciones actualizadas una vez por día.</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Fuente de datos:</strong> https://open.er-api.com/v6/latest/USD.
+    La URL se configura en environment.ts y environment.prod.ts.
+    Créditos: "Rates By Exchange Rate API".
+  </div>
+</section>
+
+<section class="page-break">
+  <h2>2. Capturas de la aplicación</h2>
+
+  <p>
+    Las capturas se tomaron con la aplicación funcionando en el navegador,
+    con un ancho de 390 píxeles y los datos reales de la API.
+  </p>
+
+  <div class="grid-2">
+    <div class="shot">
+      <img src="capturas/01-cotizaciones.png" alt="Pantalla de cotizaciones">
+      <div class="caption">Cotizaciones: lista, búsqueda y filtro</div>
+    </div>
+    <div class="shot">
+      <img src="capturas/02-conversor.png" alt="Pantalla del conversor">
+      <div class="caption">Conversor: monto, monedas y resultado</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="shot">
+      <img src="capturas/03-favoritos.png" alt="Pantalla de favoritos">
+      <div class="caption">Favoritos guardados en el dispositivo</div>
+    </div>
+    <div class="shot">
+      <img src="capturas/04-carga.png" alt="Estado de carga">
+      <div class="caption">Estado de carga con bloques de espera</div>
+    </div>
+    <div class="shot">
+      <img src="capturas/05-error.png" alt="Estado de error">
+      <div class="caption">Estado de error con botón de reintento</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 5mm;">
+    <strong>Estados cubiertos</strong>
+    <ul style="margin-bottom: 0;">
+      <li>Mientras llegan los datos se muestran bloques grises.</li>
+      <li>Si la API falla, se muestra un mensaje claro.</li>
+      <li>El botón Reintentar vuelve a pedir los datos.</li>
+      <li>El botón de actualizar fuerza una nueva consulta.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page-break">
+  <h2>3. Arquitectura del proyecto</h2>
+
+  <div class="tree">src/app/
+├── models/       Modelos de la API y de la pantalla
+├── services/     Servicio de cotizaciones y de favoritos
+├── tabs/         Barra de pestañas y rutas
+├── tab1/         Pantalla de cotizaciones
+├── tab2/         Pantalla del conversor
+└── tab3/         Pantalla de favoritos</div>
+
+  <h3>Servicios</h3>
+  <ul>
+    <li><strong>ServicioCotizaciones:</strong> pide las tasas, controla el tiempo de espera, valida la respuesta, transforma las tasas y arma la lista de monedas.</li>
+    <li><strong>ServicioFavoritos:</strong> guarda y lee los códigos favoritos en localStorage. Permite listar, consultar, agregar, quitar y guardar.</li>
+  </ul>
+
+  <h3>Flujo de los datos</h3>
+  <div class="callout">
+    API → HttpClient → ServicioCotizaciones → Página → HTML.
+    Si la petición falla, el error se muestra en la página.
+    El proyecto es zoneless, por eso la página avisa el cambio con
+    ChangeDetectorRef.markForCheck().
+  </div>
+
+  <h3>Environments</h3>
+  <p>
+    La URL de la API está en environment.ts y en environment.prod.ts.
+    No está escrita dentro del servicio. HttpClient se habilita en main.ts
+    con provideHttpClient().
+  </p>
+
+  <h3>Componentes de Ionic usados</h3>
+  <table>
+    <tr><th>Componente</th><th>Dónde se usa</th></tr>
+    <tr><td>ion-searchbar</td><td>Búsqueda de monedas.</td></tr>
+    <tr><td>ion-segment</td><td>Filtro Todas / Favoritas.</td></tr>
+    <tr><td>ion-list, ion-item, ion-label</td><td>Listados de monedas y favoritos.</td></tr>
+    <tr><td>ion-avatar, ion-note, ion-badge</td><td>Código, valor y moneda base.</td></tr>
+    <tr><td>ion-card, ion-card-header, ion-card-content</td><td>Conversor y resultado.</td></tr>
+    <tr><td>ion-input, ion-select, ion-chip</td><td>Monto, monedas y atajos.</td></tr>
+    <tr><td>ion-spinner, ion-skeleton-text</td><td>Estados de carga.</td></tr>
+    <tr><td>ion-refresher</td><td>Recargar la lista hacia abajo.</td></tr>
+    <tr><td>ion-item-sliding, ion-item-options</td><td>Eliminar favoritos.</td></tr>
+    <tr><td>ion-button, ion-icon, ion-toast</td><td>Acciones, iconos y avisos.</td></tr>
+  </table>
+</section>
+
+<section class="page-break">
+  <h2>4. Ejecución y compilación</h2>
+
+  <h3>Ejecutar en desarrollo</h3>
+  <div class="tree">npm install
+ionic serve</div>
+  <p>Abre en http://localhost:8100.</p>
+
+  <h3>Compilar para producción</h3>
+  <div class="tree">npm run build</div>
+  <h3>Requisitos de la consigna</h3>
+  <table>
+    <tr><th>Requisito</th><th>Estado</th></tr>
+    <tr><td>Tres pestañas con nombres e iconos propios</td><td>Cumple</td></tr>
+    <tr><td>Consumo de datos JSON</td><td>Cumple</td></tr>
+    <tr><td>Servicio con providedIn root y constructor</td><td>Cumple</td></tr>
+    <tr><td>URL en ambos environments</td><td>Cumple</td></tr>
+    <tr><td>Cinco o más componentes de Ionic</td><td>Cumple</td></tr>
+    <tr><td>Indicador de carga y error con reintento</td><td>Cumple</td></tr>
+    <tr><td>Proyecto compila con npm run build</td><td>Cumple</td></tr>
+    <tr><td>README con capturas</td><td>Cumple</td></tr>
+    <tr><td>Uso de IA declarado en IA.md</td><td>Cumple</td></tr>
+  </table>
+</section>
+
+<section class="page-break">
+  <h2>5. Uso de inteligencia artificial</h2>
+
+  <p>
+    La IA se usó como apoyo para armar la estructura del proyecto, revisar los
+    servicios, implementar las pantallas y corregir errores. El código fue
+    probado con npm run build y con la aplicación funcionando en el navegador.
+  </p>
+
+  <p>
+    El detalle de las herramientas, los prompts y las correcciones está en el
+    archivo IA.md del repositorio. El alumno revisó y puede explicar cada parte
+    del proyecto.
+  </p>
+
+  <div class="callout">
+    <strong>Verificación realizada</strong>
+    <ul style="margin-bottom: 0;">
+      <li>Build de producción sin errores.</li>
+      <li>Las tres pestañas cargan y navegan.</li>
+      <li>La búsqueda funciona con y sin tildes.</li>
+      <li>El conversor calcula y permite invertir las monedas.</li>
+      <li>Los favoritos se guardan y se pueden eliminar.</li>
+      <li>El estado de error aparece cuando la API no responde.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Proyecto final de Programación VI. Cotizador de monedas. Isaias Almiron.
+    Documento generado a partir de capturas reales de la aplicación.
+  </div>
+</section>
+
+</body>
+</html>
